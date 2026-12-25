@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calendario - prueba del aviso</title>
+<link rel="stylesheet" href="app.css?v=20261218a">
+</head>
+<body>
+<div id="lock" class="lockbox">
+  <div class="candado">🔒</div>
+  <h1>Calendario</h1>
+  <p class="lede" id="lockLede">Escribe la contraseña con la que abres tu calendario en el teléfono. No es la del portal.</p>
+  <form id="formLock" autocomplete="on" novalidate>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Contraseña del calendario" required>
+    <input id="pw2" class="hidden" type="password" autocomplete="new-password" placeholder="Repite la contraseña">
+    <button id="goLock" type="submit">Abrir</button>
+  </form>
+  <p class="err" id="lockErr"></p>
+</div>
+
+<div id="app" class="hidden">
+  
+  <header class="top">
+    <button id="menu" class="icono" aria-label="Menú">☰</button>
+    <button id="titBtn" class="titulo"><span id="titulo">Diciembre</span><span class="chev">⌄</span></button>
+    <button id="hoyBtn" class="circulo">17</button>
+    <button id="nuevo" class="fab" aria-label="Nuevo evento">+</button>
+  </header>
+  <div id="cajon" class="cajon hidden">
+    <button data-v="agenda" class="cj">☰ Agenda</button>
+    <button data-v="dia" class="cj">📅 Día</button>
+    <button data-v="semana" class="cj">🗓 Semana</button>
+    <button data-v="mes" class="cj">📆 Mes</button>
+    <button data-v="ano" class="cj">▦ Año</button>
+    <p class="sec">Mis calendarios</p>
+    <div id="misCals"></div>
+  </div>
+  <main id="vista"></main>
+</div>
+
+<div id="hoja" class="hoja hidden"><div class="hojacaja" id="hojaCaja"></div></div>
+<div id="aviso" class="aviso hidden"></div>
+
+<script src="argon2.js"></script>
+<script src="nuevo-app.js?v=20261224a"></script>
+</body>
+</html>
